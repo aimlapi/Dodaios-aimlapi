@@ -436,6 +436,14 @@ PROVIDER_ROWS: Final[tuple[ProviderRow, ...]] = (
         default_model="deepseek-flash",
     ),
     ProviderRow(
+        id="aimlapi",
+        label="AI/ML API",
+        family="aimlapi",
+        runner="api",
+        models_source="live",
+        default_model="anthropic/claude-haiku-5.5",
+    ),
+    ProviderRow(
         id="vertex",
         label="Google Vertex AI",
         family="google-cloud",

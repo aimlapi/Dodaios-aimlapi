@@ -142,6 +142,9 @@ and a dedicated key is optional.
 
 DeepSeek accepts `DEEPSEEK_API_KEY` and supports text and tools in non-thinking mode.
 
+AI/ML API accepts `AIMLAPI_API_KEY`. One key reaches chat models from many vendors
+on `api.aimlapi.com`; the picker lists the live chat-completions catalog.
+
 ### One key per provider
 
 You enter a provider's key once, on whichever card you happen to be on. The

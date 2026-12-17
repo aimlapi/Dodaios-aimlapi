@@ -660,6 +660,20 @@ PROVIDERS: tuple[ProviderSpec, ...] = (
             "with thinking disabled. Usage is billed to your DeepSeek account."
         ),
     ),
+    ProviderSpec(
+        id="aimlapi",
+        label="AI/ML API",
+        tier="brain",
+        auth_mode="api_key",
+        secret_keys=("aimlapi_api_key",),
+        dashboard_url="https://aimlapi.com/app/keys",
+        signup_url="https://aimlapi.com",
+        credential_help=(
+            "AI/ML API key from aimlapi.com. One OpenAI-compatible key for chat models from "
+            "OpenAI, Anthropic, Google, DeepSeek, Qwen and others, with tool calls and vision "
+            "where the model supports them. Usage is billed to your AI/ML API account."
+        ),
+    ),
     # Ollama re-added 2026-07-25 as a keyless LOCAL provider (auth_mode
     # "none" → billing "local"); the 2026-04-21 removal predates the
     # local-first mandate.

@@ -56,7 +56,7 @@ def test_every_provider_matches_the_record_in_order(
     assert [p["id"] for p in observed["providers"]] == [p["id"] for p in recorded["providers"]]
     for now, then in zip(observed["providers"], recorded["providers"], strict=True):
         assert now == then, now["id"]
-    assert len(recorded["providers"]) == 44
+    assert len(recorded["providers"]) == 45
 
 
 def test_the_record_has_every_field_of_every_provider(recorded: dict[str, Any]) -> None:

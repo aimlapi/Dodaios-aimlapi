@@ -724,6 +724,8 @@ class TestListModels:
             "nvidia",
             # Native DeepSeek API (api.deepseek.com/models).
             "deepseek",
+            # AI/ML API gateway (api.aimlapi.com/v1/models?include=all).
+            "aimlapi",
             # User-hosted proxy: live catalog is the proxy's own model list.
             "litellm",
             # Keyless local providers (2026-07-25): live catalog = the models

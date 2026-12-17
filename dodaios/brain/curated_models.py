@@ -180,6 +180,14 @@ CURATED_MODELS: dict[str, list[ModelInfo]] = {
             ("grok-4.5", "Grok 4.5"),
         ]
     ),
+    # AI/ML API: offline fallback when the public live catalog is unreachable.
+    # Both stream, call tools and read images.
+    "aimlapi": _curated(
+        [
+            ("anthropic/claude-haiku-5.5", "Claude Haiku 5.5"),
+            ("anthropic/claude-opus-5.5", "Claude Opus 5.5"),
+        ]
+    ),
     # NVIDIA NIM — the offline fallback when the live /v1/models catalog is
     # unreachable. NVIDIA-hosted current families (Nemotron leads: it is NVIDIA's
     # own). A valid key supersedes this with the live list, so a newly hosted

@@ -585,6 +585,7 @@ claude-cli = "dodaios.plugins.brain.claude_cli:ClaudeCliBrain"
 opencode = "dodaios.plugins.brain.opencode:OpenCodeBrain"
 grok = "dodaios.plugins.brain.grok:GrokBrain"
 deepseek = "dodaios.plugins.brain.deepseek:DeepSeekBrain"
+aimlapi = "dodaios.plugins.brain.aimlapi:AimlApiBrain"
 # Keyless LOCAL providers (2026-07-25, local-first mandate): both talk to
 # self-hosted servers and are deliberately absent from
 # PROVIDER_SECRET_CANDIDATES. local-openai covers HuggingFace transformers

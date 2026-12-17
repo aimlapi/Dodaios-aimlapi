@@ -152,6 +152,15 @@ SECRETS: list[SecretSpec] = [
         section="brain",
     ),
     SecretSpec(
+        key="aimlapi_api_key",
+        env_fallback="AIMLAPI_API_KEY",
+        label="AI/ML API Key",
+        help_url="https://aimlapi.com/app/keys",
+        required_for="Brain (AI/ML API)",
+        prompt=False,
+        section="brain",
+    ),
+    SecretSpec(
         key="nvidia_api_key",
         env_fallback="NVIDIA_API_KEY",
         label="NVIDIA API Key (NIM — build.nvidia.com, nvapi-)",

@@ -153,6 +153,7 @@ PROVIDER_SECRET_CANDIDATES: dict[str, tuple[tuple[str, str], ...]] = {
     ),
     "openrouter": (("openrouter_api_key", "OPENROUTER_API_KEY"),),
     "deepseek": (("deepseek_api_key", "DEEPSEEK_API_KEY"),),
+    "aimlapi": (("aimlapi_api_key", "AIMLAPI_API_KEY"),),
     # LiteLLM proxy (user-hosted gateway); a virtual key saved in the app wins over the proxy env
     # name.
     "litellm": (
@@ -3940,6 +3941,7 @@ _SECRET_BASE_FAMILIES: tuple[str, ...] = (
     "openai",
     "openrouter",
     "deepseek",
+    "aimlapi",
     "litellm",
     "groq",
     "nvidia",

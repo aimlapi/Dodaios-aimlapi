@@ -14,6 +14,7 @@
   "opencode": "opencode",
   "nvidia": "nvidia",
   "deepseek": "deepseek",
+  "aimlapi": "aimlapi",
   "ollama": "ollama",
   "local-openai": "local-openai",
   "openrouter-tts": "openrouter-tts",
@@ -81,6 +82,7 @@
   "opencode",
   "nvidia",
   "deepseek",
+  "aimlapi",
   "ollama",
   "local-openai",
   "openrouter-tts",
@@ -155,6 +157,7 @@
   "opencode": "",
   "nvidia": "",
   "deepseek": "",
+  "aimlapi": "",
   "ollama": "",
   "local-openai": "",
   "openrouter-tts": "",
@@ -212,6 +215,9 @@
   "": [],
   " groq_api_key": [],
   "GROQ_API_KEY": [],
+  "aimlapi_api_key": [
+   "AI/ML API"
+  ],
   "anthropic_api_key": [
    "Claude (API-Key)"
   ],
@@ -332,6 +338,9 @@
   ],
   "deepseek": [
    "deepseek_api_key"
+  ],
+  "aimlapi": [
+   "aimlapi_api_key"
   ],
   "litellm": [
    "litellm_api_key",

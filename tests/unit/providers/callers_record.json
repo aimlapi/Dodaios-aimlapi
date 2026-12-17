@@ -122,6 +122,7 @@
    "opencode": "subscription",
    "nvidia": "api",
    "deepseek": "api",
+   "aimlapi": "api",
    "ollama": "local",
    "local-openai": "local",
    "openrouter-tts": "api",
@@ -177,6 +178,7 @@
    "opencode": "opencode",
    "nvidia": "api_key",
    "deepseek": "api_key",
+   "aimlapi": "api_key",
    "ollama": "none",
    "local-openai": "none",
    "openrouter-tts": "api_key",
@@ -244,6 +246,9 @@
    ],
    "deepseek": [
     "deepseek_api_key"
+   ],
+   "aimlapi": [
+    "aimlapi_api_key"
    ],
    "ollama": [],
    "local-openai": [
@@ -387,6 +392,11 @@
     "keyless_local": false
    },
    "deepseek": {
+    "billing": "api",
+    "subscription_capable": false,
+    "keyless_local": false
+   },
+   "aimlapi": {
     "billing": "api",
     "subscription_capable": false,
     "keyless_local": false
@@ -670,6 +680,7 @@
      "opencode",
      "nvidia",
      "deepseek",
+     "aimlapi",
      "ollama",
      "local-openai",
      "unknown-provider"
@@ -986,6 +997,11 @@
    "local_tail": [],
    "local_tail_excluding_ollama": []
   },
+  "only aimlapi": {
+   "subscription_candidates": [],
+   "local_tail": [],
+   "local_tail_excluding_ollama": []
+  },
   "only ollama": {
    "subscription_candidates": [],
    "local_tail": [
@@ -1028,6 +1044,7 @@
    "opencode": true,
    "nvidia": false,
    "deepseek": false,
+   "aimlapi": false,
    "ollama": false,
    "local-openai": false,
    "openrouter-tts": false,
@@ -1096,6 +1113,7 @@
    "opencode": false,
    "nvidia": false,
    "deepseek": false,
+   "aimlapi": false,
    "ollama": false,
    "local-openai": false,
    "openrouter-tts": false,
@@ -1164,6 +1182,7 @@
    "opencode": false,
    "nvidia": false,
    "deepseek": false,
+   "aimlapi": false,
    "ollama": false,
    "local-openai": false,
    "openrouter-tts": false,
@@ -1232,6 +1251,7 @@
    "opencode": false,
    "nvidia": false,
    "deepseek": false,
+   "aimlapi": false,
    "ollama": false,
    "local-openai": false
   }
@@ -1252,6 +1272,7 @@
    "opencode",
    "nvidia",
    "deepseek",
+   "aimlapi",
    "ollama",
    "local-openai"
   ],
@@ -1270,6 +1291,7 @@
    "opencode",
    "nvidia",
    "deepseek",
+   "aimlapi",
    "ollama",
    "local-openai"
   ],
@@ -1732,6 +1754,7 @@
  "command_registry": {
   "provider_ids": {
    "brain|switchable_only=False": [
+    "aimlapi",
     "antigravity",
     "claude-api",
     "claude-cli",
@@ -1750,6 +1773,7 @@
     "vertex"
    ],
    "brain|switchable_only=True": [
+    "aimlapi",
     "claude-api",
     "deepseek",
     "gemini",
@@ -1842,6 +1866,7 @@
    "Brain|switchable_only=True": []
   },
   "all_provider_ids": [
+   "aimlapi",
    "antigravity",
    "cartesia",
    "claude-api",
@@ -1930,6 +1955,7 @@
    "opencode": "opencode",
    "nvidia": "nvidia",
    "deepseek": "deepseek",
+   "aimlapi": "aimlapi",
    "ollama": "ollama",
    "local-openai": "local-openai",
    "openrouter-tts": "openrouter-tts",
@@ -2090,6 +2116,13 @@
      "needs_credential": true
     },
     {
+     "id": "aimlapi",
+     "label": "AI/ML API",
+     "active": false,
+     "configured": false,
+     "needs_credential": true
+    },
+    {
      "id": "ollama",
      "label": "Ollama (local)",
      "active": false,
@@ -2204,6 +2237,13 @@
      "needs_credential": true
     },
     {
+     "id": "aimlapi",
+     "label": "AI/ML API",
+     "active": false,
+     "configured": false,
+     "needs_credential": true
+    },
+    {
      "id": "ollama",
      "label": "Ollama (local)",
      "active": false,
@@ -2313,6 +2353,13 @@
     {
      "id": "deepseek",
      "label": "DeepSeek",
+     "active": false,
+     "configured": false,
+     "needs_credential": true
+    },
+    {
+     "id": "aimlapi",
+     "label": "AI/ML API",
      "active": false,
      "configured": false,
      "needs_credential": true
@@ -2960,6 +3007,7 @@
    "opencode": false,
    "nvidia": false,
    "deepseek": false,
+   "aimlapi": false,
    "ollama": true,
    "local-openai": false,
    "openrouter-tts": false,
@@ -3032,6 +3080,7 @@
     "opencode": true,
     "nvidia": true,
     "deepseek": true,
+    "aimlapi": true,
     "ollama": true,
     "local-openai": true,
     "openrouter-tts": true,
@@ -3103,6 +3152,7 @@
     "opencode": true,
     "nvidia": true,
     "deepseek": true,
+    "aimlapi": true,
     "ollama": true,
     "local-openai": true,
     "openrouter-tts": true,
@@ -3174,6 +3224,7 @@
     "opencode": true,
     "nvidia": true,
     "deepseek": true,
+    "aimlapi": true,
     "ollama": true,
     "local-openai": true,
     "openrouter-tts": true,
@@ -3245,6 +3296,7 @@
     "opencode": true,
     "nvidia": true,
     "deepseek": true,
+    "aimlapi": true,
     "ollama": true,
     "local-openai": true,
     "openrouter-tts": true,
@@ -3313,6 +3365,7 @@
     "opencode",
     "nvidia",
     "deepseek",
+    "aimlapi",
     "ollama",
     "local-openai",
     "openrouter-tts",
@@ -3362,6 +3415,7 @@
     "opencode": false,
     "nvidia": false,
     "deepseek": false,
+    "aimlapi": false,
     "ollama": false,
     "local-openai": false,
     "openrouter-tts": false,
@@ -3430,6 +3484,7 @@
     "opencode",
     "nvidia",
     "deepseek",
+    "aimlapi",
     "ollama",
     "local-openai",
     "openrouter-tts",
@@ -3479,6 +3534,7 @@
     "opencode": false,
     "nvidia": false,
     "deepseek": false,
+    "aimlapi": false,
     "ollama": false,
     "local-openai": false,
     "openrouter-tts": false,
@@ -3547,6 +3603,7 @@
     "opencode",
     "nvidia",
     "deepseek",
+    "aimlapi",
     "ollama",
     "local-openai",
     "openrouter-tts",
@@ -3596,6 +3653,7 @@
     "opencode": true,
     "nvidia": true,
     "deepseek": true,
+    "aimlapi": true,
     "ollama": true,
     "local-openai": true,
     "openrouter-tts": true,
@@ -3664,6 +3722,7 @@
     "opencode",
     "nvidia",
     "deepseek",
+    "aimlapi",
     "ollama",
     "local-openai",
     "openrouter-tts",
@@ -3713,6 +3772,7 @@
     "opencode": false,
     "nvidia": false,
     "deepseek": false,
+    "aimlapi": false,
     "ollama": false,
     "local-openai": false,
     "openrouter-tts": false,
@@ -3781,6 +3841,7 @@
     "opencode",
     "nvidia",
     "deepseek",
+    "aimlapi",
     "ollama",
     "local-openai",
     "openrouter-tts",
@@ -3830,6 +3891,7 @@
     "opencode": false,
     "nvidia": false,
     "deepseek": false,
+    "aimlapi": false,
     "ollama": false,
     "local-openai": false,
     "openrouter-tts": false,
@@ -3898,6 +3960,7 @@
     "opencode",
     "nvidia",
     "deepseek",
+    "aimlapi",
     "ollama",
     "local-openai",
     "openrouter-tts",
@@ -4041,6 +4104,14 @@
     ],
     [
      "deepseek",
+     "m1",
+     [
+      true,
+      ""
+     ]
+    ],
+    [
+     "aimlapi",
      "m1",
      [
       true,
@@ -4376,6 +4447,11 @@
      20.0
     ],
     [
+     "aimlapi",
+     "m1",
+     20.0
+    ],
+    [
      "ollama",
      "m1",
      20.0
@@ -4639,6 +4715,14 @@
      [
       false,
       "deepseek (m1): the account has no credit or quota left for this model."
+     ]
+    ],
+    [
+     "aimlapi",
+     "m1",
+     [
+      false,
+      "aimlapi (m1): the account has no credit or quota left for this model."
      ]
     ],
     [
@@ -4970,6 +5054,11 @@
      20.0
     ],
     [
+     "aimlapi",
+     "m1",
+     20.0
+    ],
+    [
      "ollama",
      "m1",
      20.0
@@ -5233,6 +5322,14 @@
      [
       false,
       "deepseek (m1): the key was refused."
+     ]
+    ],
+    [
+     "aimlapi",
+     "m1",
+     [
+      false,
+      "aimlapi (m1): the key was refused."
      ]
     ],
     [
@@ -5564,6 +5661,11 @@
      20.0
     ],
     [
+     "aimlapi",
+     "m1",
+     20.0
+    ],
+    [
      "ollama",
      "m1",
      20.0
@@ -5827,6 +5929,14 @@
      [
       false,
       "deepseek (m1): no key is stored for it."
+     ]
+    ],
+    [
+     "aimlapi",
+     "m1",
+     [
+      false,
+      "aimlapi (m1): no key is stored for it."
      ]
     ],
     [
@@ -6158,6 +6268,11 @@
      20.0
     ],
     [
+     "aimlapi",
+     "m1",
+     20.0
+    ],
+    [
      "ollama",
      "m1",
      20.0
@@ -6421,6 +6536,14 @@
      [
       false,
       "deepseek (m1): error."
+     ]
+    ],
+    [
+     "aimlapi",
+     "m1",
+     [
+      false,
+      "aimlapi (m1): error."
      ]
     ],
     [
@@ -6752,6 +6875,11 @@
      20.0
     ],
     [
+     "aimlapi",
+     "m1",
+     20.0
+    ],
+    [
      "ollama",
      "m1",
      20.0
@@ -7015,6 +7143,14 @@
      [
       false,
       "deepseek (m1): probe failed — probe crashed"
+     ]
+    ],
+    [
+     "aimlapi",
+     "m1",
+     [
+      false,
+      "aimlapi (m1): probe failed — probe crashed"
      ]
     ],
     [
@@ -7342,6 +7478,11 @@
     ],
     [
      "deepseek",
+     "m1",
+     20.0
+    ],
+    [
+     "aimlapi",
      "m1",
      20.0
     ],

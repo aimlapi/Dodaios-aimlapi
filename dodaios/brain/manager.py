@@ -304,6 +304,7 @@ PROVIDER_ALIASES = {
     "openrouter": "openrouter",
     "litellm": "litellm",
     "deepseek": "deepseek",
+    "aimlapi": "aimlapi",
     "grok": "grok",
     "nvidia": "nvidia",
     "nim": "nvidia",
@@ -337,6 +338,7 @@ _PROVIDER_DISPLAY_NAMES: dict[str, str] = {
     "openrouter": "OpenRouter",
     "litellm": "LiteLLM",
     "deepseek": "DeepSeek",
+    "aimlapi": "AI/ML API",
     "grok": "xAI Grok",
     "nvidia": "NVIDIA NIM",
     "gemini": "Google Gemini",
@@ -385,6 +387,7 @@ _SECRET_KEY_TO_BRAIN: dict[str, str] = {
     "openai_api_key": "openai",
     "openrouter_api_key": "openrouter",
     "deepseek_api_key": "deepseek",
+    "aimlapi_api_key": "aimlapi",
     "litellm_api_key": "litellm",
     "litellm_master_key": "litellm",
     "grok_api_key": "grok",
@@ -442,6 +445,9 @@ TIER_DEFAULTS_BY_PROVIDER: dict[str, dict[str, str]] = {
         "gemini": "gemini-3-flash-preview",
         "openai": "gpt-5.5",
         "deepseek": "deepseek-flash",
+        # Tool- and vision-capable, low-latency pick from the live AI/ML API
+        # catalog (type=openai/chat-completions, 2026-12-17).
+        "aimlapi": "anthropic/claude-haiku-5.5",
         # Gateway: a model-less OpenRouter user must NEVER default to a paid
         # Anthropic id (that billed Opus/Haiku on a free key — §3/AP-22). A free
         # general-purpose model degrades with a clean 404 if ever retired, instead
@@ -476,6 +482,7 @@ TIER_DEFAULTS_BY_PROVIDER: dict[str, dict[str, str]] = {
         "gemini": "gemini-3.1-pro-preview",
         "openai": "gpt-5.5-pro",
         "deepseek": "deepseek-v4-pro",
+        "aimlapi": "anthropic/claude-opus-5.5",
         # Gateway: never a paid Anthropic default for a model-less OpenRouter
         # user (§3/AP-22) — see the router-tier note above.
         "openrouter": "nvidia/nemotron-3-ultra-550b-a55b:free",
@@ -6684,6 +6691,7 @@ _PROVIDER_SETUP_HINTS: dict[str, str] = {
     "openrouter": "OPENROUTER_API_KEY setzen",
     "litellm": "Set LITELLM_API_KEY and the proxy server URL",
     "deepseek": "Set DEEPSEEK_API_KEY (key from platform.deepseek.com)",
+    "aimlapi": "Set AIMLAPI_API_KEY (key from aimlapi.com/app/keys)",
     "grok": "Set XAI_API_KEY (key from console.x.ai)",
     "nvidia": "Set NVIDIA_API_KEY (nvapi- key from build.nvidia.com)",
     "ollama-local": "Ollama-Server starten (localhost:11434)",

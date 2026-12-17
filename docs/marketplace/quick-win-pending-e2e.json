@@ -539,6 +539,55 @@
         "next_action": "Sign in to the provider once, promote the draft into the seed catalog, then run the full clean browser journey with one real read-only action.",
         "evidence": "2026-10-05 probe: discovery, Dynamic Client Registration with a 127.0.0.1 loopback redirect and the provider authorize page all succeeded without an account."
       }
+    },
+    {
+      "plugin_id": "aimlapi",
+      "result": "BLOCKED",
+      "config_fingerprint": "1671c13e13028297cfbbc3d0b19461d4686492da65aaec2ad837ca2b3846a21b",
+      "initial_state": "draft_not_listed",
+      "evidence": {
+        "ui": {
+          "status": "BLOCKED",
+          "detail": "Not run: the draft is not in the shipped catalog until an account holder completes this stage.",
+          "reference": "docs/marketplace/quick-win-connectors.md#probe-evidence"
+        },
+        "browser": {
+          "status": "BLOCKED",
+          "detail": "Not run: the draft is not in the shipped catalog until an account holder completes this stage.",
+          "reference": "docs/marketplace/quick-win-connectors.md#probe-evidence"
+        },
+        "callback": {
+          "status": "BLOCKED",
+          "detail": "Not run: the draft is not in the shipped catalog until an account holder completes this stage.",
+          "reference": "docs/marketplace/quick-win-connectors.md#probe-evidence"
+        },
+        "connected": {
+          "status": "BLOCKED",
+          "detail": "Not run: the draft is not in the shipped catalog until an account holder completes this stage.",
+          "reference": "docs/marketplace/quick-win-connectors.md#probe-evidence"
+        },
+        "smoke": {
+          "status": "BLOCKED",
+          "detail": "Not run: the draft is not in the shipped catalog until an account holder completes this stage.",
+          "reference": "docs/marketplace/quick-win-connectors.md#probe-evidence"
+        },
+        "reconnect": {
+          "status": "BLOCKED",
+          "detail": "Not run: the draft is not in the shipped catalog until an account holder completes this stage.",
+          "reference": "docs/marketplace/quick-win-connectors.md#probe-evidence"
+        },
+        "restart": {
+          "status": "BLOCKED",
+          "detail": "Not run: the draft is not in the shipped catalog until an account holder completes this stage.",
+          "reference": "docs/marketplace/quick-win-connectors.md#probe-evidence"
+        }
+      },
+      "blocker": {
+        "reason": "No AI/ML API account is signed in on the test machine, so no consent, connection or real action could be observed.",
+        "owner": "AI/ML API account holder",
+        "next_action": "Sign in to the provider once, promote the draft into the seed catalog, then run the full clean browser journey with one real read-only action.",
+        "evidence": "2026-12-17 probe: RFC 9728 discovery and the RFC 8414 authorization server metadata returned HTTPS authorize, token and registration endpoints (check_dcr_discovery_canary.py --include-drafts --only aimlapi: PASS)."
+      }
     }
   ]
 }

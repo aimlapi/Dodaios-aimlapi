@@ -64,6 +64,7 @@ BRAIN_BY_PROVIDER: Final[dict[str, tuple[str, str]]] = {
     "grok": ("dodaios.plugins.brain.grok", "GrokBrain"),
     "nvidia": ("dodaios.plugins.brain.nvidia", "NvidiaBrain"),
     "deepseek": ("dodaios.plugins.brain.deepseek", "DeepSeekBrain"),
+    "aimlapi": ("dodaios.plugins.brain.aimlapi", "AimlApiBrain"),
     "claude-api": ("dodaios.plugins.brain.claude_api", "ClaudeAPIBrain"),
     "gemini": ("dodaios.plugins.brain.gemini", "GeminiBrain"),
     "vertex": ("dodaios.plugins.brain.vertex", "VertexBrain"),
