@@ -30,8 +30,8 @@ class AimlApiBrain:
 
     name: str = "aimlapi"
     context_window: int = 200_000
-    # The defaults above both read images and call tools. The picker carries
-    # each model's declared capabilities from the live catalog.
+    # The default model reads images and calls tools; the picker shows each
+    # model's declared capabilities from the live catalog.
     supports_tools: bool = True
     supports_vision: bool = True
 
@@ -42,8 +42,11 @@ class AimlApiBrain:
     def can_call_tools(self) -> bool:
         return self.supports_tools
 
-    def _create_client(self) -> AsyncOpenAI:
+    def _client(self) -> AsyncOpenAI:
+        """The SDK client for the current key; rebuilt when the key changes."""
         revision = cfg.secret_revision(_KEYRING_SLOT)
+        if self._cached_client is not None and self._cached_client[0] == revision:
+            return self._cached_client[1]
         endpoint = cfg.resolve_provider_endpoint(self.name, vendor_default_base_url=BASE_URL)
         if not endpoint.credential:
             raise RuntimeError("No AI/ML API key found (aimlapi_api_key / AIMLAPI_API_KEY).")
@@ -59,16 +62,9 @@ class AimlApiBrain:
         return client
 
     async def complete(self, req: BrainRequest) -> AsyncIterator[BrainDelta]:
-        cached = self._cached_client
-        if cached is None or cached[0] != cfg.secret_revision(_KEYRING_SLOT):
-            client = await asyncio.to_thread(self._create_client)
-        else:
-            _, client = cached
+        client = await asyncio.to_thread(self._client)
         async for delta in stream_complete(
-            client,
-            self._model,
-            req,
-            supports_vision=self.supports_vision,
+            client, self._model, req, supports_vision=self.supports_vision
         ):
             yield delta
 

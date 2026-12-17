@@ -12,6 +12,7 @@ import pytest
 from dodaios.agent_chat.catalog import offers
 from dodaios.agent_chat.effort import effort_levels
 from dodaios.agent_chat.runner_api import supports_api_runner
+from dodaios.brain.manager import _PROVIDER_DISPLAY_NAMES, _SECRET_KEY_TO_BRAIN
 from dodaios.brain.model_catalog import ModelCatalog
 from dodaios.brain.provider_registry import BrainProviderRegistry
 from dodaios.core import config as cfg
@@ -219,6 +220,10 @@ def test_aimlapi_settings_offer_an_api_seat_and_a_wizard_key() -> None:
     assert offers("society", "aimlapi")
     assert supports_api_runner("aimlapi")
     assert "" in effort_levels("aimlapi")
+    # Saving this key is what lets a fresh install with no other working key
+    # switch its brain to AI/ML API; a provider that already works is kept.
+    assert _SECRET_KEY_TO_BRAIN["aimlapi_api_key"] == "aimlapi"
+    assert _PROVIDER_DISPLAY_NAMES["aimlapi"] == "AI/ML API"
     wizard = next(s for s in SECRETS if s.key == "aimlapi_api_key")
     assert wizard.env_fallback == "AIMLAPI_API_KEY"
     assert wizard.prompt is False

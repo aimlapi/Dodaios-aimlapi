@@ -57,10 +57,7 @@ from dodaios.brain.tool_shortlist import (
 )
 from dodaios.brain.turn_override import TurnOverride
 from dodaios.core.bus import EventBus
-from dodaios.core.config import (
-    BrainTierConfig,
-    JarvisConfig,
-)
+from dodaios.core.config import BrainTierConfig, JarvisConfig
 from dodaios.core.events import (
     AnnouncementRequested,
     BrainProviderSwitched,
@@ -445,8 +442,6 @@ TIER_DEFAULTS_BY_PROVIDER: dict[str, dict[str, str]] = {
         "gemini": "gemini-3-flash-preview",
         "openai": "gpt-5.5",
         "deepseek": "deepseek-flash",
-        # Tool- and vision-capable, low-latency pick from the live AI/ML API
-        # catalog (type=openai/chat-completions, 2026-12-17).
         "aimlapi": "anthropic/claude-haiku-5.5",
         # Gateway: a model-less OpenRouter user must NEVER default to a paid
         # Anthropic id (that billed Opus/Haiku on a free key — §3/AP-22). A free

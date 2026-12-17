@@ -69,6 +69,7 @@
     "dodaios/assets/wakeword/NOTICE.txt": "1e05085bb8b1dc2c232faa6498e231ee7919931592f5f281d693651e3ab73d5d",
     "dodaios/assets/wakeword/dodaios.npz": "b7172ba895eb52278971b1c1f5ead493c6a0b734dff02af9f9eab6347997031e",
     "dodaios/looks/builtin/pulse-ring/preview.svg": "e56e891e784e992274d9abbcd356917b3576ee708b8a4572645abe2ae3b8e86a",
+    "dodaios/marketplace/drafts/aimlapi/mcp.template.json": "c57e17ccc977829f788c6bc0e50aa81a91b6a6979519a6c280a3b21367b09c7a",
     "dodaios/marketplace/drafts/buildkite/mcp.template.json": "3b6cc00b4513cf47b8a2cef7166976646359f20e5468234dbb6db70c7d3a3aab",
     "dodaios/marketplace/drafts/datadog/mcp.template.json": "a2477f6cbf46a4fda7b95e043e80b8aee47fd513a594878a8715eb37ece4f7a8",
     "dodaios/marketplace/drafts/grafana/mcp.template.json": "7b19d59cfe74965d6fe21803fa0365ef6f25a77ec72bb45e9c0fa4e1da9cb698",

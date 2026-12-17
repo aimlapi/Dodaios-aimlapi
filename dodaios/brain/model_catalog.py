@@ -38,12 +38,8 @@ from pathlib import Path
 
 import httpx
 
-from dodaios.brain.curated_models import (
-    CURATED_MODELS,
-    GROK_BUILD_MODELS,
-    ModelInfo,
-    _curated,
-)
+from dodaios.brain.aimlapi_catalog import normalize_catalog
+from dodaios.brain.curated_models import CURATED_MODELS, GROK_BUILD_MODELS, ModelInfo, _curated
 from dodaios.core import config as cfg
 
 log = logging.getLogger(__name__)
@@ -109,15 +105,12 @@ class _CatalogEndpoint:
                      (public catalogs: OpenRouter, NVIDIA NIM)
       "none"       → keyless local server; the optional ``secret_slot``
                      (keyring name, ENV name) is attached as Bearer when set.
-
-    ``query`` holds fixed query parameters the catalog call always sends.
     """
 
     vendor_base: str | None
     path: str
     auth: str
     secret_slot: tuple[str, str] | None = None
-    query: tuple[tuple[str, str], ...] = ()
 
 
 # Every fetch resolves the provider's EFFECTIVE base URL through
@@ -145,11 +138,7 @@ _ENDPOINTS: dict[str, _CatalogEndpoint] = {
     # the same bearer key used for Grok inference.
     "grok": _CatalogEndpoint("https://api.x.ai/v1", "/models", "bearer"),
     "deepseek": _CatalogEndpoint("https://api.deepseek.com", "/models", "bearer"),
-    # AI/ML API lists every model type on a public endpoint; ``include=all``
-    # adds the modalities and capabilities the brain filter reads.
-    "aimlapi": _CatalogEndpoint(
-        "https://api.aimlapi.com/v1", "/models", "bearer_opt", query=(("include", "all"),)
-    ),
+    "aimlapi": _CatalogEndpoint("https://api.aimlapi.com/v1", "/models?include=all", "bearer_opt"),
     # NVIDIA NIM speaks the OpenAI-compatible ``data[].id`` shape. Its catalog is
     # PUBLIC (verified 2026-07-08: an unauthenticated GET returns the full model
     # list), so ``bearer_opt`` like OpenRouter — the picker fills in before a key
@@ -802,32 +791,6 @@ def parse_models_response(provider: str, payload: dict) -> list[ModelInfo]:
                 id=raw, label=label, output_modalities=_output_modalities(m),
                 context_length=_positive_limit(m.get("inputTokenLimit")),
                 max_output_tokens=_positive_limit(m.get("outputTokenLimit")),
-            ))
-        return out
-
-    if provider == "aimlapi":
-        # ``/v1/models?include=all`` lists image, video, audio and embedding
-        # models next to chat ones; only ``openai/chat-completions`` rows can
-        # back the brain. Capabilities arrive as a flat list ("tools",
-        # "vision", "streaming"), modalities under ``modalities.input``.
-        for m in payload.get("data", []) or []:
-            raw = (m.get("id") or "").strip()
-            if not raw or m.get("type") != "openai/chat-completions":
-                continue
-            info = m.get("info") if isinstance(m.get("info"), dict) else {}
-            mods = m.get("modalities") if isinstance(m.get("modalities"), dict) else {}
-            caps = m.get("capabilities")
-            inp, outp = mods.get("input"), mods.get("output")
-            out.append(ModelInfo(
-                id=raw,
-                label=(info.get("name") or "").strip() or raw,
-                output_modalities=tuple(map(str, outp)) if isinstance(outp, list) else None,
-                input_modalities=tuple(map(str, inp)) if isinstance(inp, list) else None,
-                supported_parameters=(
-                    ("tools",) if "tools" in caps else ()
-                ) if isinstance(caps, list) else None,
-                context_length=_positive_limit(info.get("contextLength")),
-                max_output_tokens=_positive_limit(info.get("outputMax")),
             ))
         return out
 
@@ -1960,7 +1923,8 @@ class ModelCatalog:
         auth = ep.auth
 
         headers: dict[str, str] = {}
-        params: dict[str, str] = dict(ep.query)
+        # None, not {}: an empty mapping would drop a query written into ``path``.
+        params: dict[str, str] | None = None
         if auth == "x-api-key":
             headers = {"x-api-key": key or "", "anthropic-version": "2023-06-01"}
         elif auth == "bearer":
@@ -1969,7 +1933,7 @@ class ModelCatalog:
             if key:
                 headers = {"Authorization": f"Bearer {key}"}
         elif auth == "query":
-            params["key"] = key or ""
+            params = {"key": key or ""}
         elif auth == "none" and (key or ep.secret_slot is not None):
             # Keyless local server with an OPTIONAL stored key (e.g. vLLM
             # --api-key): attach it when present, stay anonymous otherwise.
@@ -1993,7 +1957,7 @@ class ModelCatalog:
                 )
                 resp = await client.get(url, params=params)
             resp.raise_for_status()
-            models = parse_models_response(provider, resp.json())
+            models = parse_models_response(provider, normalize_catalog(provider, resp.json()))
             if provider == "ollama":
                 models = await self._enrich_ollama_capabilities(
                     client, url, models, headers=headers,
